@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-labelledby="title description">
   <title id="title">CU IDE</title>
   <desc id="description">Code brackets with the Cornell clock tower forming the slash beside the CU IDE wordmark.</desc>
-  <rect width="640" height="160" rx="20" fill="#b31b1b" />
+  <rect width="640" height="160" fill="#b31b1b" />
 
   <g transform="translate(42 28) scale(2.15)">
     <path d="M18 9 5 24l13 15" fill="none" stroke="#fff9ef" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" />

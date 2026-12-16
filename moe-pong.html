@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Mixture-of-Experts Pong | Ludvig Fellstrom</title>
+	<link rel="icon" type="image/png" href="assets/images/mushroom-avatar-blue.png">
+	<link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+	<header>
+		<h1>ludvig fellstrom</h1>
+		<nav>
+			<a href="index.html">home</a>
+			<a href="interests.html">interests</a>
+			<a href="projects.html" aria-current="page">projects</a>
+		</nav>
+	</header>
+	<main>
+		<article class="project">
+			<h2>mixture-of-experts pong</h2>
+			<figure class="project-image">
+				<img src="assets/images/moe-pong-setup.jpg" alt="Four Raspberry Pi Pico 2 boards with WIZnet Ethernet HATs, two on a breadboard with VGA connectors and two held beside an Ethernet switch" width="768" height="1024">
+			</figure>
+			<p>a human plays Pong across two VGA screens against an AI paddle driven by a mixture-of-experts network, with its experts spread over four Raspberry Pi Pico 2 boards that talk UDP over Ethernet.</p>
+			<h3>technical work</h3>
+			<ul>
+				<li>split the experts across boards, with a router that learned on its own to pick an expert by how many wall bounces are left (the ball's colour: <span style="color:#e0453a">0</span>, <span style="color:#e6c229">1</span>, <span style="color:#2bc4d6">2&ndash;3</span>).</li>
+				<li>trained the mixture-of-experts model in simulation on the exact game physics, then exported it to C.</li>
+				<li>designed the UDP protocol between boards, with remote expert calls pipelined by one frame so the game holds 60 fps.</li>
+				<li>wrote the four-board firmware, with core 1 owning the WIZnet W5100S Ethernet chip and a local fallback when an expert replies late.</li>
+			</ul>
+			<p>go ahead and play it.</p>
+			<canvas id="moe-canvas" style="display:block;width:100%"></canvas>
+			<p>built with <a href="https://www.spencerhadlock.com/" target="_blank" rel="noopener">Spencer Hadlock</a> and <a href="https://ottohalbhuber.com/" target="_blank" rel="noopener">Otto Halbhuber</a>.</p>
+			<h3>links</h3>
+			<p><a href="https://gograystripe.github.io/ECE5730_FINAL_PROJECT/" target="_blank" rel="noopener">project website</a></p>
+			<p><a href="https://github.com/GoGraystripe/ECE5730_FINAL_PROJECT" target="_blank" rel="noopener">repository</a></p>
+			<p><a href="projects.html">back to projects</a></p>
+		</article>
+	</main>
+	<script src="assets/sim/moe_sim.js"></script>
+	<script>MoESim.mount(document.getElementById('moe-canvas'), null);</script>
+</body>
+</html>
